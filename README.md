@@ -33,6 +33,9 @@ npm run preview  # preview the production build
 
 ## Deployment
 
-Hosted on Cloudflare Pages. Every push to `master` triggers the GitHub Actions
-workflow (`.github/workflows/deploy.yml`), which builds the site and deploys
-`dist/` to the `kana` Pages project at https://kana.gfrm.in.
+Hosted on Cloudflare Workers, as the `kana` Worker set up in `wrangler.jsonc`.
+Every push to `master` triggers the GitHub Actions workflow
+(`.github/workflows/deploy.yml`), which calls the shared recipe in
+[gfrmin/site-kit](https://github.com/gfrmin/site-kit): it builds the site, checks
+the output, runs `npm run lint`, then runs `wrangler deploy` to publish `dist/`
+at https://kana.gfrm.in. A pull request runs the same steps without the deploy.
